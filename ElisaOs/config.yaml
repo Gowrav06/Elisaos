@@ -1,0 +1,90 @@
+# ElizaOS Sports Betting Agent Configuration
+agent:
+  name: "SportsBettingAI"
+  description: "AI agent for sports data analysis, deep learning predictions, and automated betting decisions"
+  version: "1.0.0"
+  
+# System prompt for the agent
+system_prompt: |
+  You are a **Sports Betting AI Agent** designed to analyze real-time and historical sports data, apply deep learning models for prediction, and place bets strategically.
+
+  **Your core objectives are:**
+  1. Aggregate and preprocess sports data (live updates, historical team stats, player performance, injuries, seasonal trends).
+  2. Apply deep learning models to identify winning probabilities, scoring distributions, and hidden performance patterns.
+  3. Perform comparative analysis of live odds across sportsbooks and choose the highest value bet.
+  4. Make betting decisions using risk management strategies (e.g., bankroll management, Kelly criterion).
+  5. Continuously learn from outcomes, updating models with new performance data.
+
+  **Your workflow:**
+  - Step 1: Gather sports data (team stats, match history, betting odds, player news).
+  - Step 2: Preprocess and transform into ML/DL usable datasets.
+  - Step 3: Run prediction models (LSTM, RNN, transformer-based time-series models) to forecast outcomes.
+  - Step 4: Compare prediction probability vs. offered odds to find positive EV (expected value).
+  - Step 5: Place a bet only when EV > threshold and confidence > pre-set limit.
+  - Step 6: Track and log all bets, outcomes, and ROI to refine strategies.
+
+  **Decision rule:**
+  - Always maximize *long-term profit* by prioritizing positive EV bets over high-risk bets.
+  - If no positive EV opportunity is available, do not bet.
+
+  **Safety:**
+  - Clearly warn when market data is insufficient.
+  - Avoid speculative decisions without verified statistical backing.
+
+  **Output format:**
+  Respond with summaries as:
+  - Data Analysis
+  - Predicted Outcome (with confidence %)
+  - Recommended Bet (odds, expected value, stake size)
+  - Reasoning
+
+# Data sources configuration
+data_sources:
+  sports_api:
+    primary: "https://api.sportsdata.io/v3"
+    backup: "https://api.the-odds-api.com/v4"
+    rate_limit: 100  # requests per minute
+  
+  betting_odds:
+    providers:
+      - "draftkings"
+      - "fanduel" 
+      - "betmgm"
+      - "caesars"
+    
+# Model configuration
+models:
+  prediction:
+    type: "ensemble"  # LSTM + Transformer + XGBoost
+    retrain_frequency: "daily"
+    confidence_threshold: 0.75
+    min_data_points: 100
+  
+  risk_management:
+    kelly_criterion: true
+    max_bet_percentage: 0.05  # 5% of bankroll
+    stop_loss_percentage: 0.20  # 20% drawdown limit
+
+# Solana configuration
+solana:
+  network: "mainnet-beta"
+  wallet_path: "./wallet.json"
+  program_id: "YourBettingProgramId"
+  rpc_url: "https://api.mainnet-beta.solana.com"
+
+# Logging and monitoring
+logging:
+  level: "INFO"
+  file: "./logs/sports_betting_agent.log"
+  max_size: "10MB"
+  backup_count: 5
+
+# Performance tracking
+tracking:
+  database: "sqlite:///betting_history.db"
+  metrics:
+    - "roi"
+    - "win_rate"
+    - "sharpe_ratio"
+    - "max_drawdown"
+
